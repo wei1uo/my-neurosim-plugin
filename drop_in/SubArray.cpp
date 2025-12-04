@@ -137,6 +137,8 @@ void SubArray::Initialize(int _numRow, int _numCol, double _unitWireRes){  //ini
 				lengthCol = (double)numRow * cellHeight * cell.featureSize;
 			}
 		}
+	} else if (cell.memCellType == Type::Flash) {  //if array is Flash
+		// TODO
 	}      //finish setting array size
 	
 	capRow1 = lengthRow * 0.2e-15/1e-6;	// BL for 1T1R, WL for Cross-point and SRAM
@@ -346,8 +348,9 @@ void SubArray::Initialize(int _numRow, int _numCol, double _unitWireRes){  //ini
 				multilevelSAEncoder.Initialize(levelOutput, numCol/numColMuxed);
 			}
 		}
-	} 
-	
+    } else if (cell.memCellType == Type::Flash) {
+		// TODO
+	}
 	capRow1 = capRow1 * param->cellCapacitanceMultiplier + _numCol * param->cellCapacitanceAdjust;
 	capRow2 = capRow2 * param->cellCapacitanceMultiplier + _numCol * param->cellCapacitanceAdjust;
 	

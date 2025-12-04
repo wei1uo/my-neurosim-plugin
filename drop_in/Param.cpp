@@ -101,6 +101,7 @@ void Param::Initialize() {
 	memcelltype = rint("memcelltype"); // 1: cell.memCellType = Type::SRAM
 								       // 2: cell.memCellType = Type::RRAM
 								       // 3: cell.memCellType = Type::FeFET
+								       // 4: cell.memCellType = Type::Flash
 	
 	accesstype = rint("accesstype"); // 1: cell.accessType = CMOS_access
 								     // 2: cell.accessType = BJT_access
@@ -112,7 +113,9 @@ void Param::Initialize() {
 	deviceroadmap = rint("deviceRoadmap"); // 1: inputParameter.deviceRoadmap = HP
 								           // 2: inputParameter.deviceRoadmap = LSTP
 								           // -1: LP
-	
+
+	testparam = rfloat("testparam"); // Placeholder for Flash test parameters
+
 	// TIMELOOP: Doesn't matter. We don't use NeuroSim buffers.
 	globalBufferType = false;    // false: register file
 								// true: SRAM

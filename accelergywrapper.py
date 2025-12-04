@@ -119,6 +119,11 @@ PIM_PARAMS = {
             0,
             float,
         ),
+        "testparam": (
+            f"OPTIONAL: For test",
+            13.0,
+            float,
+        ),
     },
     **SHARED_PARAMS,
 }
@@ -253,6 +258,7 @@ def build_crossbar(attrs: dict) -> neurointerface.Crossbar:
         "temporal_spiking": attrs["temporal_spiking"],
         "voltage": attrs["voltage"],
         "threshold_voltage": attrs["threshold_voltage"],
+        "testparam": attrs["testparam"],
     }
     if key not in CACHE:
         CACHE[key] = neurointerface.Crossbar(**attrs)

@@ -92,6 +92,7 @@ public:
 	double cellCapacitanceAdjust;
 
 	double alpha, beta, gamma, delta, epsilon, zeta;
+	double testparam;
 };
 
 #endif

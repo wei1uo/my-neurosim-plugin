@@ -318,6 +318,7 @@ class Crossbar:
         temporal_spiking: bool,
         voltage: float,
         threshold_voltage: float,
+        testparam: float,
     ):
 
         self.comps = []
@@ -340,6 +341,7 @@ class Crossbar:
         self.cell_write_energy_scale = 1
         self.voltage = voltage
         self.threshold_voltage = threshold_voltage
+        self.testparam = testparam
 
         self.max_activation_time = 2**self.temporal_dac_bits - 1
 
@@ -367,6 +369,7 @@ class Crossbar:
             "read_pulse_width",
             "voltage",
             "threshold_voltage",
+            "testparam",
         ]
         for to_set in my_set:
             logger.debug("Setting %s to %s", to_set, getattr(self, to_set))
@@ -381,6 +384,11 @@ class Crossbar:
         with open(inputpath, "w") as f:
             f.write(cfg)
         os.chmod(inputpath, 0o777)
+
+        home_copy_path = os.path.expanduser("~/neurosim_last_input.cfg")
+        with open(home_copy_path, "w") as f:
+            f.write(cfg)
+        os.chmod(home_copy_path, 0o777)
 
         # Run
         logger.info("Running %s %s", NEUROSIM_PATH, inputpath)

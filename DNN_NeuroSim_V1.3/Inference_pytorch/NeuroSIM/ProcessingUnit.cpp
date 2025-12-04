@@ -73,6 +73,7 @@ void ProcessingUnitInitialize(SubArray *& subArray, InputParameter& inputParamet
 
 	/*** circuit level parameters ***/
 	switch(param->memcelltype) {
+		case 4:     cell.memCellType = Type::Flash; break;
 		case 3:     cell.memCellType = Type::FeFET; break;
 		case 2:	    cell.memCellType = Type::RRAM; break;
 		case 1:	    cell.memCellType = Type::SRAM; break;

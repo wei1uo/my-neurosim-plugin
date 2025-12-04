@@ -113,6 +113,7 @@ void Initalize(int _numRow, int _numCol, InputParameter& inputParameter, Technol
 
 	/*** circuit level parameters ***/
 	switch(param->memcelltype) {
+		case 4:     cell.memCellType = Type::Flash; break;
 		case 3:     cell.memCellType = Type::FeFET; break;
 		case 2:	    cell.memCellType = Type::RRAM; break;
 		case 1:	    cell.memCellType = Type::SRAM; break;
@@ -652,7 +653,10 @@ int main(int argc, char *argv[]) {
 	buffer << t.rdbuf();
 	param->cfgText = buffer.str();
 	param->Initialize();
-
+	printf("================================================================================\n");
+	printf("This is test message by wei1uo: \n");
+	printf("param -> testparam: %f\n", param->testparam);
+	printf("================================================================================\n");
 	Initalize(param->numRowSubArray, param->numColSubArray, inputParameter, tech, cell);
 	CalculateEnergy(cell);
 }
